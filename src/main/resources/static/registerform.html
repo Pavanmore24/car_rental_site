@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental Registration</title>
+    <link rel="stylesheet" href="registerform.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Car Rental Registration</h1>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone:</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pickup Date:</label>
+                <input type="date" id="pickupDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Car Type:</label>
+                <select id="carType" required>
+                    <option value="">Select a car type</option>
+                    <option value="sedan">Sudan</option>
+                    <option value="suv">SUV</option>
+                    <option value="convertible">Convertible</option>
+                    <option value="truck">Truck</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Comments:</label>
+                <textarea id="comments" placeholder="Enter any special requests"></textarea>
+            </div>
+
+            <div class="form-group">
+                <button type="submit">Register</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const data = {
+                fullName: document.getElementById("fullName").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                pickupDate: document.getElementById("pickupDate").value,
+                carType: document.getElementById("carType").value,
+                comments: document.getElementById("comments").value
+            };
+
+            fetch("http://localhost:8080/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.text())
+            .then(() => {
+                window.location.href = "completed.html";
+            })
+            .catch(err => console.log(err));
+        });
+    </script>
+    
+    <script src="main.js"></script>
+
+</body>
+</html>
